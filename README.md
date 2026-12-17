@@ -34,12 +34,12 @@ Test set (1,409 customers), default 0.5 threshold:
 | Random Forest       | 0.751    | 0.520     | 0.797  | 0.629 | 0.843   |
 | XGBoost             | 0.754    | 0.525     | 0.767  | 0.623 | 0.842   |
 
-Final model: tuned XGBoost with a 0.565 threshold chosen for the best F1.
+Final model: tuned XGBoost with the decision threshold (0.58) chosen from cross-validation on the training set, so the test set stays unseen.
 
 | Metric (churn class) | Value |
 |----------------------|-------|
 | ROC-AUC              | 0.848 |
-| Recall               | 0.76  |
+| Recall               | 0.73  |
 | Precision            | 0.56  |
 | F1                   | 0.64  |
 
@@ -72,6 +72,8 @@ telco-churn-prediction/
 ├── models/
 │   └── churn_model.joblib
 ├── src/
+│   ├── train.py
+│   └── predict.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -79,16 +81,28 @@ telco-churn-prediction/
 
 ## How to run
 
-```powershell
+```cmd
 git clone https://github.com/Dibya-menace/telco-churn-prediction.git
 cd telco-churn-prediction
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+Explore the analysis in the notebook:
+
+```cmd
 jupyter notebook notebooks/01_eda_and_modeling.ipynb
 ```
 
-Run all cells from top to bottom. The trained model is saved to `models/churn_model.joblib`.
+Or train and use the model from the command line:
+
+```cmd
+python src/train.py
+python src/predict.py data/WA_Fn-UseC_-Telco-Customer-Churn.csv
+```
+
+`train.py` saves the model to `models/churn_model.joblib`. `predict.py` scores a CSV of customers and prints each churn probability.
 
 ## Tech stack
 
@@ -98,7 +112,7 @@ Python, pandas, NumPy, scikit-learn, XGBoost, SHAP, matplotlib, seaborn
 
 - The data is a single snapshot with no time dimension, so it cannot model how behavior changes over time.
 - There is no cost data, so the threshold was chosen on F1 and not on the real cost of a retention offer versus a lost customer.
-- Next steps: add a Streamlit app for live predictions, and move the training code into `src/`.
+- Next step: add a Streamlit app for live predictions.
 
 ## Author
 
